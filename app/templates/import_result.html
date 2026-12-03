@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Результат импорта{% endblock %}
+
+{% block content %}
+<h1>Результат импорта</h1>
+
+<div class="card">
+  <p>Создано задач: <b>{{ created }}</b></p>
+
+  {% if errors %}
+    <h2>Ошибки</h2>
+    <ul class="errors">
+      {% for error in errors %}
+        <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">Ошибок нет.</p>
+  {% endif %}
+
+  <div class="actions">
+    <a class="button" href="/tasks">К задачам</a>
+    <a class="button secondary" href="/import">Загрузить ещё</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Новая задача{% endblock %}
+
+{% block content %}
+<h1>Новая задача</h1>
+
+<form method="post" action="/tasks/new" class="form card">
+  <label>Название
+    <input name="title" value="{{ form.get('title', '') }}" required maxlength="150">
+  </label>
+
+  <label>Описание
+    <textarea name="description" rows="4">{{ form.get('description', '') }}</textarea>
+  </label>
+
+  <div class="grid">
+    <label>Приоритет
+      <select name="priority">
+        {% for code in priorities %}
+          <option value="{{ code }}" {% if form.get('priority', 'normal') == code %}selected{% endif %}>
+            {{ PRIORITY_LABELS[code] }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Срок
+      <input name="due_date" value="{{ form.get('due_date', '') }}" placeholder="ДД.ММ.ГГГГ">
+    </label>
+  </div>
+
+  <label>Исполнитель
+    <select name="assignee_id">
+      {% for worker in assignees %}
+        <option value="{{ worker.id }}"
+          {% if form.get('assignee_id')|string == worker.id|string %}selected{% endif %}>
+          {{ worker.full_name }}
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <div class="actions">
+    <button type="submit">Создать</button>
+    <a class="button secondary" href="/tasks">Отмена</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="login-card">
+  <h1>Вход</h1>
+  <p class="muted">Учебный таск-менеджер с ролями и Excel</p>
+
+  <form method="post" action="/login" class="form">
+    <label>Логин
+      <input name="username" value="{{ username or '' }}" required autofocus>
+    </label>
+    <label>Пароль
+      <input type="password" name="password" required>
+    </label>
+    <button type="submit">Войти</button>
+  </form>
+
+  <div class="hint">
+    admin / admin123<br>
+    checker / checker123<br>
+    worker / worker123
+  </div>
+</div>
+{% endblock %}

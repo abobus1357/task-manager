@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Новый пользователь{% endblock %}
+
+{% block content %}
+<h1>Новый пользователь</h1>
+
+<form method="post" action="/users/new" class="form card">
+  <label>Логин
+    <input name="username" value="{{ form.get('username', '') }}" required>
+  </label>
+
+  <label>Имя
+    <input name="full_name" value="{{ form.get('full_name', '') }}" required maxlength="100">
+  </label>
+
+  <div class="grid">
+    <label>Роль
+      <select name="role" id="role">
+        {% for code in roles %}
+          <option value="{{ code }}" {% if form.get('role', 'worker') == code %}selected{% endif %}>
+            {{ ROLE_LABELS[code] }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Проверяющий
+      <select name="checker_id">
+        <option value="0">—</option>
+        {% for checker in checkers %}
+          <option value="{{ checker.id }}"
+            {% if form.get('checker_id')|string == checker.id|string %}selected{% endif %}>
+            {{ checker.full_name }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <label>Пароль
+    <input type="password" name="password" required minlength="6">
+  </label>
+
+  <div class="actions">
+    <button type="submit">Создать</button>
+    <a class="button secondary" href="/users">Отмена</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Импорт задач{% endblock %}
+
+{% block content %}
+<h1>Импорт задач из Excel</h1>
+
+<div class="card">
+  <p>Файл должен быть в формате <b>.xlsx</b>. Обязательные колонки: <code>title</code> и <code>assignee</code>.</p>
+  <p class="muted">
+    Дополнительно: <code>description</code>, <code>priority</code> (low / normal / high),
+    <code>due_date</code> (ДД.ММ.ГГГГ).
+  </p>
+
+  <form method="post" action="/import" enctype="multipart/form-data" class="form">
+    <label>Файл
+      <input type="file" name="file" accept=".xlsx" required>
+    </label>
+    <div class="actions">
+      <button type="submit">Загрузить</button>
+      <a class="button secondary" href="/import/sample">Скачать пример</a>
+      <a class="button secondary" href="/export">Выгрузить текущие задачи</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
